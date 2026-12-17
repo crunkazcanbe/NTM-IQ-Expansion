@@ -34,11 +34,13 @@ public final class IqMagSep {
     private IqMagSep() {}
 
     public static Block separator;
+    public static Item separatorItem;
     public static ItemMagneticDisc disc;
     public static SoundEvent magOpen, magClose, magLoop;
 
     public static void preInit(FMLPreInitializationEvent e) {
         separator = new MachineMagneticSeparator();
+        separatorItem = new ItemBlock(separator).setRegistryName(separator.getRegistryName());   // made here so the client TEISR binds to the real item (registry events fire after preInit)
         disc = new ItemMagneticDisc();
         magOpen = sound("machine.magnetic_open");
         magClose = sound("machine.magnetic_close");
@@ -63,7 +65,7 @@ public final class IqMagSep {
 
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
-        e.getRegistry().register(new ItemBlock(separator).setRegistryName(separator.getRegistryName()));
+        e.getRegistry().register(separatorItem);
         e.getRegistry().register(disc);
     }
 

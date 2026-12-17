@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.1 - 2026-12-16
+
+**NTM-IQ-Expansion 0.5.1** — builds against HBM's Nuclear Tech Mod Community Edition 2.6.1.0.
+
+- Works with NTM CE 2.6.1.0 (machines that take control packets were updated for its new API).
+- Fixed: the growth chamber, magnetic separator, Louis railgun turret and medicine synthesizer showed as purple/black squares in inventories. Placed blocks were never affected, so existing worlds load fine.
+- Fixed a crash when the kerosene reformate fluid traits were read before NTM CE attached them.
+- All OBJ models are loaded during startup (NTM CE refuses new models after its resource upload).
+
+**Requirements:** NTM Community Edition 2.6.1.0 for 1.12.2.
+
+Please report problems in this repository's Issues, not to the IQ Edition, NTM Space or NTM CE teams.
+
+**Credits:** Ported from NTM: IQ Edition (GPL-3.0) by irislgtm, tam69, Siepert123, NotMega, purpl3xity, WoodEXPLOSIVE, Alexmaster75, megamiku and the IQ team; builds on NTM Space by JameH2 and MellowArpeggiation and on HBM's Nuclear Tech by HbMinecraft; runs on NTM CE. Made with AI (Claude Opus 5.5), directed by Josie.
+
 All notable changes to NTM IQ Expansion are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 The feature codes (F01 to F29) refer to the IQ Edition feature inventory the port works through.

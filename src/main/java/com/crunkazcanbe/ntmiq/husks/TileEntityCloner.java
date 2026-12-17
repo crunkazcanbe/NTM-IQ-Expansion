@@ -184,7 +184,7 @@ public class TileEntityCloner extends TileEntityMachineBase implements ITickable
 
     @Override public boolean hasPermission(EntityPlayer player) { return isUseableByPlayer(player); }
 
-    @Override public void receiveControl(NBTTagCompound data) { if (data.getBoolean("toggle")) toggle(); }
+    @Override public void receiveControl(net.minecraft.entity.player.EntityPlayerMP player, NBTTagCompound data) { if (data.getBoolean("toggle")) toggle(); }
 
     @Override
     public void serialize(ByteBuf buf) {

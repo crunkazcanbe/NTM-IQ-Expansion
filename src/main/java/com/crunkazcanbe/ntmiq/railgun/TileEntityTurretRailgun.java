@@ -358,7 +358,7 @@ public class TileEntityTurretRailgun extends TileEntityMachineBase implements IT
     }
 
     @Override
-    public void receiveControl(NBTTagCompound data) {
+    public void receiveControl(net.minecraft.entity.player.EntityPlayerMP player, NBTTagCompound data) {
         if (data.hasKey("activeChange")) this.active = data.getBoolean("activeChange");
         if (data.hasKey("graphModeChange")) this.graphMode = data.getBoolean("graphModeChange");
         if (data.hasKey("dumpCharge") && this.charge > 0L) dumpCharge();

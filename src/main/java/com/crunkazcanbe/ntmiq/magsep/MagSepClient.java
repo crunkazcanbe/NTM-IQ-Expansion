@@ -36,7 +36,7 @@ public final class MagSepClient {
         // load OBJ models NOW: CE refuses new models after ResourceManager uploads them (lazy load crashed on first render, 10-16)
         Models.SEP.hashCode();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMachineMagneticSeparator.class, new Renderer());
-        NTMClientRegistry.bindTeisr(Item.getItemFromBlock(IqMagSep.separator), new ItemRenderBase() {
+        NTMClientRegistry.bindTeisr(IqMagSep.separatorItem, new ItemRenderBase() {
             @Override public void renderInventory() {
                 GlStateManager.translate(0, -1.5, 0);
                 GlStateManager.scale(2.5, 2.5, 2.5);

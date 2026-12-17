@@ -51,7 +51,7 @@ public final class ContagionClient {
         // load OBJ models NOW: CE refuses new models after ResourceManager uploads them (lazy load crashed on first render, 10-16)
         Models.DIAL.hashCode();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMedicineSynthesizer.class, new Renderer());
-        NTMClientRegistry.bindTeisr(Item.getItemFromBlock(IqContagion.synthesizer), new ItemRenderBase() {
+        NTMClientRegistry.bindTeisr(IqContagion.synthesizerItem, new ItemRenderBase() {
             @Override public void renderInventory() {
                 GlStateManager.translate(0, -1.5, 0);
                 GlStateManager.scale(2.5, 2.5, 2.5);

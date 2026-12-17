@@ -43,7 +43,7 @@ public final class GrowthClient {
         // load OBJ models NOW: CE refuses new models after ResourceManager uploads them (lazy load crashed on first render, 10-16)
         Models.CHAMBER.hashCode();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMachineGrowthChamber.class, new Renderer());
-        NTMClientRegistry.bindTeisr(Item.getItemFromBlock(IqGrowth.growthChamber), new ItemRenderBase() {
+        NTMClientRegistry.bindTeisr(IqGrowth.growthChamberItem, new ItemRenderBase() {
             @Override public void renderInventory() {
                 GlStateManager.translate(0, -2, 0);
                 GlStateManager.scale(3, 3, 3);

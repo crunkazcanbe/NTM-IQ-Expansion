@@ -224,7 +224,7 @@ public class TileEntitySludgeProcessor extends TileEntityMachineBase implements 
     @Override public boolean hasPermission(EntityPlayer player) { return isUseableByPlayer(player); }
 
     @Override
-    public void receiveControl(NBTTagCompound data) {
+    public void receiveControl(net.minecraft.entity.player.EntityPlayerMP player, NBTTagCompound data) {
         if (data.hasKey("index") && data.hasKey("selection") && data.getInteger("index") == 0) {
             sludgeProcessorModule.recipe = data.getString("selection");
             markChanged();

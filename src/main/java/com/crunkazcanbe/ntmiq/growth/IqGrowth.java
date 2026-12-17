@@ -50,6 +50,7 @@ public final class IqGrowth {
 
     public static Item salt, saltShard;
     public static Block blockSalt, buddingSalt, buddingCertus, growthChamber;
+    public static Item growthChamberItem;
     public static BlockBud saltBudSmall, saltBudMedium, saltBudLarge, saltCluster;
     public static BlockBud certusBudSmall, certusBudMedium, certusBudLarge, certusCluster;
     public static SoundEvent crystalPlace, crystalBreak, crystalStep, crystalResonate, crystalShimmer, growthLoop;
@@ -88,6 +89,7 @@ public final class IqGrowth {
         }
 
         growthChamber = new MachineGrowthChamber();
+        growthChamberItem = new ItemBlock(growthChamber).setRegistryName(growthChamber.getRegistryName());   // made here so the client TEISR binds to the real item (registry events fire after preInit)
 
         Configuration cfg = new Configuration(new File(e.getModConfigurationDirectory(), "ntmiq-worldgen.cfg"));
         String c = "geodes";
@@ -147,7 +149,7 @@ public final class IqGrowth {
 
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
-        e.getRegistry().register(new ItemBlock(growthChamber).setRegistryName(growthChamber.getRegistryName()));
+        e.getRegistry().register(growthChamberItem);
     }
 
     @SubscribeEvent

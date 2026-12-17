@@ -64,6 +64,7 @@ public final class IqContagion {
     public static ItemPharmaUnit pharmaUnit;
     public static ItemContagionGloves glovesRubber, glovesDesh;
     public static Block synthesizer;
+    public static Item synthesizerItem;
 
     public static void preInit(FMLPreInitializationEvent e) {
         ContagionConfig.load(e);
@@ -81,6 +82,7 @@ public final class IqContagion {
         glovesDesh = new ItemContagionGloves("gloves_desh", 512);
         for (Item i : items()) i.setCreativeTab(IqContent.TAB);
         synthesizer = new MachineMedicineSynthesizer();
+        synthesizerItem = new ItemBlock(synthesizer).setRegistryName(synthesizer.getRegistryName());   // made here so the client TEISR binds to the real item (registry events fire after preInit)
 
         // F01 plug points: pathogens tick with the blood, syringes carry diseases and cures
         BloodstreamAPI.registerTicker(DiseaseHandler::tick);
@@ -108,7 +110,7 @@ public final class IqContagion {
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
         e.getRegistry().registerAll(items());
-        e.getRegistry().register(new ItemBlock(synthesizer).setRegistryName(synthesizer.getRegistryName()));
+        e.getRegistry().register(synthesizerItem);
     }
 
     @SubscribeEvent

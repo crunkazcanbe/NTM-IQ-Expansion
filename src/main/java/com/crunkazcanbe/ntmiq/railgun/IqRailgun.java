@@ -39,12 +39,14 @@ public final class IqRailgun {
     private IqRailgun() {}
 
     public static Block turret;
+    public static Item turretItem;
     public static ItemAmmoRailgun ammo;
     public static SoundEvent nukeCharge, buttonIncorrect;
 
     /** call from the mod's preInit (after IqContent.create, which makes the creative tab) */
     public static void preInit(FMLPreInitializationEvent e) {
         turret = new BlockTurretRailgun();
+        turretItem = new ItemBlock(turret).setRegistryName(turret.getRegistryName());   // made here so the client TEISR binds to the real item (registry events fire after preInit)
         ammo = new ItemAmmoRailgun();
         nukeCharge = sound("block.nukeCharge");
         buttonIncorrect = sound("block.buttonIncorrect");
@@ -67,7 +69,7 @@ public final class IqRailgun {
 
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
-        e.getRegistry().register(new ItemBlock(turret).setRegistryName(turret.getRegistryName()));
+        e.getRegistry().register(turretItem);
         e.getRegistry().register(ammo);
     }
 

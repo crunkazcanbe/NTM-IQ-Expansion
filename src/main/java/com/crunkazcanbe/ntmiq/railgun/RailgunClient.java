@@ -41,7 +41,7 @@ public final class RailgunClient {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTurretRailgun.class, new TurretRenderer());
         RenderingRegistry.registerEntityRenderingHandler(EntityRailgunProjectile.class, SabotRenderer::new);
         // CE wraps these into its TEISR model system during ModelBakeEvent
-        NTMClientRegistry.bindTeisr(Item.getItemFromBlock(IqRailgun.turret), new TurretItemRenderer());
+        NTMClientRegistry.bindTeisr(IqRailgun.turretItem, new TurretItemRenderer());
         NTMClientRegistry.bindTeisr(IqRailgun.ammo, new SabotItemRenderer());
     }
 
